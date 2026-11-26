@@ -6,7 +6,6 @@ const app = express();
 
 app.use(express.json());
 
-// Sirve la interfaz web sencilla al abrir http://localhost:3000/
 app.get('/', (req, res) => {
   res.sendFile(path.join(__dirname, 'index.html'));
 });
@@ -17,10 +16,6 @@ app.use((err, req, res, next) => {
     return res.status(400).json({ error: 'El JSON enviado no es válido.' });
   }
   return next(err);
-});
-
-app.get('/health', (req, res) => {
-  res.status(200).json({ ok: true, mensaje: 'API operativa' });
 });
 
 app.post('/solicitudes', (req, res) => {
