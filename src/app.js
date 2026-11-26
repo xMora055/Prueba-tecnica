@@ -18,6 +18,7 @@ app.use((err, req, res, next) => {
   return next(err);
 });
 
+//crear la solicitud con su informacion
 app.post('/solicitudes', (req, res) => {
   const resultado = crearSolicitud(req.body);
   if (!resultado.ok) {
@@ -26,6 +27,7 @@ app.post('/solicitudes', (req, res) => {
   return res.status(201).json(resultado.solicitud);
 });
 
+//listar la informacion completa o filtrada
 app.get('/solicitudes', (req, res) => {
   const resultado = listarSolicitudes({
     estado: req.query.estado,
