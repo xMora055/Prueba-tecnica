@@ -146,7 +146,7 @@
     </header>
 
     <section class="card">
-      <h2>Registrar solicitud (POST /solicitudes)</h2>
+      <h2>Registrar solicitud</h2>
       <form id="form-solicitud" class="grid-form">
         <div>
           <label for="id">ID</label>
@@ -191,7 +191,7 @@
     </section>
 
     <section class="card">
-      <h2>Solicitudes registradas (GET /solicitudes)</h2>
+      <h2>Solicitudes registradas</h2>
       <div class="filtros">
         <div>
           <label for="filtro-estado">Filtrar por estado</label>
@@ -315,6 +315,8 @@
 
       mostrarMensaje(`Solicitud #${data.id} registrada correctamente.`, 'ok');
       form.reset();
+      filtroEstado.value = '';
+      filtroPrioridad.value = '';
       await cargarSolicitudes();
     });
 

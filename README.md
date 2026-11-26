@@ -105,4 +105,4 @@ Ejecución verificada con `npm test` (`5` pruebas ejecutadas, `5` aprobadas, `0`
 
 - Documentos del reto en `docs/` *(sección 01 experiencia, sección 03 diseño de evolución y sección 04 bitácora de IA)*.
 - Historial cronológico detallado disponible mediante `git log --oneline`.
-- **Tiempo real invertido:** `[Completar al finalizar, ej. XX minutos]`.
+- **Tiempo real invertido:** `120 minutos`.

@@ -1,0 +1,20 @@
+# 04 / IA: tu copiloto, no tu respuesta
+
+## Bitácora de uso de IA
+
+| Herramienta / Objetivo | Prompt o instrucción relevante | Qué acepté, cambié o descarté | Cómo lo comprobé |
+| :--- | :--- | :--- | :--- |
+| **Asistente IA (análisis de requisitos)** | "Analiza el enunciado e identifica los entregables técnicos y sus dependencias" | Acepté el desglose de los 4 entregables. Descarte la sugerencia de usar SQLite porque técnicamente para un prototipo de esta escala el almacenamiento en memoria es suficiente, más simple de probar y permite separar el módulo de persistencia sin acoplamiento. | Contraté el desglose contra el PDF del reto punto por punto para confirmar que no faltaba ningún entregable obligatorio. |
+| **Asistente IA (diseño de estructura)** | "Propón una estructura de carpetas para Node.js + Express con separación de responsabilidades" | Descarté la estructura de capas con subcarpetas internas (`config/`, `errors/`, `repositories/`, `validators/`, `services/`) por sobreingeniería para el alcance del prototipo. Definí mantener `src/` plano con 3 archivos: `solicitudes.js` (lógica), `app.js` (rutas) y `server.js` (arranque), criterio técnico basado en YAGNI (*You Aren't Gonna Need It*). | Verifiqué que la estructura resultante fuera legible, sin carpetas vacías y fácil de navegar para un evaluador externo. |
+| **Asistente IA (catálogos de datos)** | "Define los valores admitidos para tipo, prioridad y estado" | Reduje los tipos de novedad de 5 (`Diferencia de inventario`, `Producto dañado`, `Faltante`, `Sobrante`, `Error de etiquetado`) a **2** (`Diferencia de inventario`, `Producto dañado`) por decisión de alcance del prototipo. Mantuve 3 prioridades y 3 estados por ser los mínimos representativos del dominio. | Actualicé el selector en la interfaz web y confirmé que el módulo y las pruebas automatizadas reflejaran solo los 2 tipos definidos. |
+| **Asistente IA (interfaz web)** | "Genera un formulario HTML sencillo para consumir los endpoints desde el navegador" | Acepté la estructura base del formulario y la tabla de resultados. Corregí el comportamiento del mensaje de error (eliminé la exposición del código HTTP `4xx` al usuario final), dejando únicamente el mensaje de texto del error para no filtrar información técnica interna en la UI. | Probé desde el navegador en `http://localhost:3000/` enviando registros válidos, duplicados y con campos inválidos para verificar los mensajes de respuesta. |
+| **Asistente IA (pruebas automatizadas)** | "Define casos de prueba para el módulo de solicitudes usando node:test sin dependencias externas" | Acepté usar `node:test` y `node:assert/strict` nativos de Node.js (sin Jest ni Mocha) para mantener cero dependencias adicionales de testing. Validé que los 5 casos cubrieran los escenarios mínimos requeridos: registro exitoso, consulta con filtros, error de validación `400`, duplicado `409` y filtro de consulta inválido `400`. | Ejecuté `npm test` y verifiqué salida `5 pass, 0 fail` antes de documentar los resultados en el `README.md`. |
+---
+
+## Reflexión de 5 líneas
+
+Usé la IA principalmente como generador de código base y documentación inicial, pero cada decisión de arquitectura y diseño fue evaluada críticamente antes de aceptarla.
+En varios casos rechacé la propuesta inicial (módulo con clases de error y `Map`, estructura de carpetas en capas, diagrama de arquitectura horizontal) porque introducían complejidad injustificada para el alcance del prototipo.
+La IA aceleró significativamente la escritura de código repetitivo, liberando tiempo para concentrarme en las reglas de negocio, los casos de prueba y la documentación de decisiones.
+Los momentos en que tuve que corregirla fueron principalmente cuando optimizaba en exceso para un entorno de producción sin considerar que el objetivo era un prototipo claro, legible y defendible en 30 minutos de sustentación.
+La lección principal: la IA es efectiva cuando se le da dirección técnica precisa; sin criterio propio sobre qué aceptar y qué descartar, el código resultante puede ser técnicamente correcto pero inapropiado para el contexto.
