@@ -309,7 +309,7 @@
       const data = await resp.json();
 
       if (!resp.ok) {
-        mostrarMensaje(`Error (${resp.status}): ${data.error}`, 'error');
+        mostrarMensaje(data.error || 'No se pudo registrar la solicitud.', 'error');
         return;
       }
 
